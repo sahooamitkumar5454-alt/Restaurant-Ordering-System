@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odisha Restaurant</title>
+    <style>
+        *{box-sizing:border-box}body{font-family:Arial;background:#1a1a1a;margin:0;padding:15px;color:#fff}
+        h1{text-align:center;color:#ffb300;font-size:28px}.sub{text-align:center;color:#ccc;margin-top:-10px}
+        .search{width:100%;padding:14px;border-radius:12px;border:none;font-size:16px;margin:15px 0}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+        .item{background:#2c2c2c;padding:15px;border-radius:15px;border:1px solid #ffb30033}
+        .emoji{font-size:35px}.name{font-weight:bold;font-size:17px;margin:8px 0}.price{color:#ffb300;font-size:18px;font-weight:bold}
+        button{background:#ff6f00;color:white;border:none;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:bold;width:100%;margin-top:10px}
+        .cart{background:white;color:black;padding:20px;border-radius:15px;margin-top:25px}.cart button{background:green}
+        @media print{body{background:white}.search,.grid,h1,.sub,.cart button{display:none}}
+    </style>
+</head>
+<body>
+<h1>🍽️ Odisha Royal Restaurant</h1>
+<p class="sub">✨ Odisha Special + 180 Premium Items ✨</p>
+<input class="search" id="search" placeholder="🔍 Search Pakhala, Dalma, Thali, Biryani..." onkeyup="showMenu()">
+<div class="grid" id="menu"></div>
+<div class="cart" id="billBox">
+    <h2 style="text-align:center">🧾 ODISHA RESTAURANT BILL</h2><hr>
+    <div id="bill">No items yet 😋</div><hr>
+    <h3 id="total">Total: Rs.0</h3>
+    <button onclick="window.print()">🖨️ Print Bill</button>
+    <button onclick="placeOrder()" style="background:#ff6f00">✅ Place Order</button>
+</div>
+<script>
+    let menu=[
+    // ODISHA SPECIAL 1-30
+    ["🍱","Odisha Special Thali",299],["🍱","Pakhala Thali",199],["🍚","Pakhala Bhata",120],["🍲","Dalma",140],["🥦","Santula",120],["🥬","Saga Bhaja",90],["🍆","Baigana Bhaja",90],["🥔","Aloo Bharta",80],["🍅","Tomato Khatta",90],["🥭","Amba Khatta",100],["🐟","Machha Besara",260],["🐟","Rohu Machha Curry",240],["🐟","Ilish Machha Bhaja",350],["🍤","Chingudi Malai Curry",320],["🦀","Kankada Curry",340],["🍖","Mutton Curry Odia Style",360],["🍗","Desi Chicken Curry",300],["🥚","Anda Curry Odia",160],["🍚","Kanika Rice",150],["🍚","Ghee Rice",140],["🫓","Chakuli Pitha",80],["🫓","Enduri Pitha",90],["🥞","Poda Pitha",110],["🍮","Chhena Poda",120],["🍮","Chhena Jhili",100],["🍮","Rasabali",120],["🍮","Kheer Sagar",110],["🥛","Dahi Pakhala",130],["🌶️","Badi Chura",70],["🍟","Aloo Chop (4 Pc)",80],
+    ["🍛","Paneer Butter Masala",220],["🔥","Paneer Tikka",240],["🍛","Shahi Paneer",230],["🥬","Palak Paneer",200],["🍛","Kadhai Paneer",230],["🧅","Paneer Do Pyaza",210],["🍛","Malai Kofta",220],["🌶️","Veg Kolhapuri",190],["🥦","Mix Veg",180],["🍲","Dal Tadka",170],["🍲","Dal Makhani",210],["🫘","Rajma Masala",190],["🫘","Chana Masala",180],["🥔","Aloo Gobi",160],["🥔","Aloo Matar",150],["🍆","Bhindi Masala",170],["🍆","Baingan Bharta",170],["🥔","Jeera Aloo",140],["🥔","Dum Aloo",190],["🍚","Veg Biryani",200],["🍚","Jeera Rice",150],["🍚","Veg Pulao",180],["🍚","Kashmiri Pulao",210],["🍚","Veg Fried Rice",160],["🍛","Matar Paneer",200],["🍳","Paneer Bhurji",210],["🌶️","Paneer Chilli",240],["🍄","Mushroom Masala",210],["🍄","Mushroom Do Pyaza",200],["🌽","Corn Masala",180],
+    ["🍗","Chicken Curry",260],["🍗","Butter Chicken",280],["🍗","Chicken Tikka",290],["🍗","Chicken Tandoori",300],["🍚","Chicken Biryani",250],["🍚","Chicken Fried Rice",220],["🥚","Egg Curry",190],["🍚","Egg Biryani",210],["🍖","Mutton Curry",340],["🍚","Mutton Biryani",360],["🍖","Mutton Rogan Josh",350],["🐟","Fish Curry",300],["🐟","Fish Fry",320],["🍤","Prawn Curry",340],["🍗","Chicken Korma",270],["🍗","Chicken Do Pyaza",260],["🍗","Chicken Masala",260],["🍗","Chicken Manchurian",250],["🌶️","Chilli Chicken",270],["🔥","Chicken 65",280],["🍚","Egg Fried Rice",190],["🍳","Omelette",90],["🍗","Chicken Lollipop",290],["🍤","Tandoori Prawns",360],["🍖","Mutton Kebab",340],["🍢","Chicken Seekh Kebab",280],["🌯","Chicken Shawarma",180],["🌯","Chicken Roll",150],["🌯","Egg Roll",100],["🍲","Chicken Soup",180],
+    ["🥡","Veg Manchurian",180],["🍜","Veg Hakka Noodles",170],["🍜","Chicken Hakka Noodles",210],["🍜","Schezwan Noodles",190],["🌶️","Chilli Paneer",230],["🍄","Chilli Mushroom",210],["🍟","Honey Chilli Potato",190],["🥟","Spring Roll",160],["🥟","Veg Momos",100],["🥟","Chicken Momos",130],["🥟","Fried Momos",140],["🍲","Veg Soup",120],["🍲","Hot & Sour Soup",130],["🍲","Manchow Soup",130],["🍲","Tom Yum Soup",150],["🥡","Paneer Manchurian",220],["🌽","Baby Corn Manchurian",200],["🥦","Gobi Manchurian",190],["🍜","American Chopsuey",210],["🍜","Veg Chowmein",160],["🍜","Chicken Chowmein",200],["🍚","Schezwan Fried Rice",190],["🍚","Triple Fried Rice",230],["🍜","Chilli Garlic Noodles",180],["🐉","Dragon Paneer",240],["🐉","Dragon Chicken",260],["🍗","Kung Pao Chicken",270],["🌶️","Sichuan Chicken",280],["🥟","Veg Dumplings",120],["🥟","Chicken Dumplings",150],
+    ["🫓","Masala Dosa",120],["🫓","Plain Dosa",90],["🧅","Onion Dosa",110],["🫓","Paneer Dosa",150],["🍗","Chicken Dosa",180],["🍥","Idli (2 Pc)",60],["🍩","Vada (2 Pc)",70],["🍥","Idli Vada",90],["🫓","Uttapam",110],["🧅","Onion Uttapam",120],["🍚","Pongal",100],["🍚","Upma",80],["🫓","Poori Sagu",100],["☕","Filter Coffee",40],["☕","Masala Tea",30],["🍚","Curd Rice",110],["🍋","Lemon Rice",100],["🍅","Tomato Rice",110],["🫓","Rava Dosa",130],["🫓","Set Dosa",100],
+    ["🍔","Veg Burger",90],["🍔","Chicken Burger",130],["🧀","Cheese Burger",110],["🥪","Veg Sandwich",80],["🥪","Grilled Sandwich",110],["🥪","Chicken Sandwich",130],["🍟","French Fries",100],["🍟","Peri Peri Fries",130],["🍕","Veg Pizza",220],["🍕","Chicken Pizza",280],["🍕","Paneer Pizza",250],["🍕","Corn Pizza",230],["🍝","Pasta White Sauce",180],["🍝","Pasta Red Sauce",170],["🧀","Mac & Cheese",200],["🍗","Veg Nuggets",140],["🍗","Chicken Nuggets",180],["🍗","Chicken Wings",220],["🌯","Veg Wrap",120],["🌯","Chicken Wrap",160],
+    ["🥤","Cold Drink",50],["🍊","Orange Juice",80],["🥭","Mango Juice",90],["🥛","Lassi Sweet",70],["🥛","Lassi Salted",60],["🥛","Buttermilk",40],["🧋","Cold Coffee",120],["☕","Hot Coffee",60],["☕","Tea",30],["🍋","Lemon Soda",70],
+    ["🍮","Gulab Jamun (2 Pc)",80],["🍮","Rasgulla (2 Pc)",80],["🍦","Ice Cream Vanilla",70],["🍦","Ice Cream Chocolate",90],["🍫","Brownie",110],["🍫","Choco Lava Cake",130],["🍮","Kheer",100],["🍮","Rasmalai",110],["🍨","Falooda",140],["🥕","Gajar Halwa",110]
+    ];
+    let cart=[];
+    function showMenu(){let s=document.getElementById('search').value.toLowerCase();let html='';menu.forEach((item,i)=>{if(item[1].toLowerCase().includes(s)){html+=`<div class="item"><div class="emoji">${item[0]}</div><div class="name">${i+1}. ${item[1]}</div><div class="price">Rs.${item[2]}</div><button onclick="add(${i})">Add to Cart +</button></div>`;}});document.getElementById('menu').innerHTML=html;}
+    function add(i){cart.push(menu[i]);updateBill();document.getElementById('billBox').scrollIntoView({behavior:'smooth'});}
+    function updateBill(){let total=0,html='';cart.forEach((item,index)=>{html+=`${index+1}. ${item[0]} ${item[1]} - Rs.${item[2]}<br>`;total+=item[2];});document.getElementById('bill').innerHTML=html||'No items yet';document.getElementById('total').innerText='Total: Rs.'+total;}
+    function placeOrder(){if(cart.length==0)alert('Pehle item Add karo!');else alert('✅ Order Placed! Total Rs.'+cart.reduce((a,b)=>a+b[2],0));}
+    showMenu();
+</script>
+</body>
+</html>
